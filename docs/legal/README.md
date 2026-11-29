@@ -73,8 +73,9 @@ Clientazo no publica términos del servicio.
 - morrow es **responsable** de los datos de contacto, acceso y facturación de las
   personas usuarias de los negocios (aviso `/privacidad`).
 - Promociones a clientes finales solo con **consentimiento expreso** (casilla).
-- No se recaba la ubicación de los clientes finales; sí la del empleado al operar,
-  solo cuando el negocio activa la validación de ubicación.
+- El negocio registra las coordenadas de su dispositivo al confirmar una compra
+  o un canje, cuando activa la validación de ubicación. El flujo no obtiene la
+  ubicación del cliente final.
 - Datos de tarjeta solo en Stripe; consentimiento expreso para datos financieros al
   contratar.
 - Prueba de 30 días, renovación automática, IVA aparte, cancelación al final del
