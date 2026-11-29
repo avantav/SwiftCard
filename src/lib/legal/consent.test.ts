@@ -34,6 +34,21 @@ describe("legal consent status", () => {
     expect(legalConsentPending(parseLegalConsentStatus([{ ...row, acceptance_required: false }]))).toBe(true);
   });
 
+  it("keeps business details out of the consent gate for non-admin staff", () => {
+    const status = parseLegalConsentStatus([{ ...row, can_edit_company: false, legal_name: "Casa Ejemplo", legal_address: "Domicilio del negocio" }]);
+    expect(status).toMatchObject({
+      acceptanceRequired: true,
+      companyInfoRequired: false,
+      canEditCompany: false,
+      legalName: null,
+      legalAddress: null,
+      legalContactEmail: null,
+      contactEmail: null,
+    });
+    expect(legalConsentPending(status)).toBe(true);
+    expect(legalConsentPending(parseLegalConsentStatus([{ ...row, can_edit_company: false, acceptance_required: false }]))).toBe(false);
+  });
+
   it("treats an empty or malformed answer as nothing to accept", () => {
     expect(parseLegalConsentStatus([])).toBeNull();
     expect(parseLegalConsentStatus(null)).toBeNull();

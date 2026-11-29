@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/legal-document";
-import { privacyMarkdown } from "@/content/legal/privacy";
-import { legalOperator } from "@/lib/legal/company";
+import { getPlatformDocuments } from "@/lib/legal/platform-documents";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad · SwiftyCards",
@@ -9,6 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidad", types: { "text/markdown": "/privacidad.md" } },
 };
 
-export default function PrivacyPage() {
-  return <LegalDocument source={privacyMarkdown(legalOperator())} current="/privacidad" />;
+export const dynamic = "force-dynamic";
+
+export default async function PrivacyPage() {
+  return <LegalDocument source={(await getPlatformDocuments()).privacy} current="/privacidad" />;
 }

@@ -1,7 +1,8 @@
-import { legalMarkdown, textResponse } from "@/lib/marketing/agent-content";
+import { textResponse } from "@/lib/marketing/agent-content";
+import { getPlatformDocuments } from "@/lib/legal/platform-documents";
 
 export const dynamic = "force-dynamic";
 
-export function GET() {
-  return textResponse(legalMarkdown("/terminos"), "text/markdown");
+export async function GET() {
+  return textResponse((await getPlatformDocuments()).terms, "text/markdown");
 }

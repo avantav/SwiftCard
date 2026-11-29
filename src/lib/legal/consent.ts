@@ -31,15 +31,16 @@ export function parseLegalConsentStatus(data: unknown): LegalConsentStatus | nul
   if (!row || typeof row !== "object") return null;
   const record = row as Record<string, unknown>;
   if (typeof record.acceptance_required !== "boolean" || typeof record.company_info_required !== "boolean") return null;
+  const canEditCompany = record.can_edit_company === true;
   return {
     acceptanceRequired: record.acceptance_required,
-    companyInfoRequired: record.company_info_required,
-    canEditCompany: record.can_edit_company === true,
+    companyInfoRequired: canEditCompany && record.company_info_required,
+    canEditCompany,
     tenantName: text(record.tenant_name) ?? "tu negocio",
-    legalName: text(record.legal_name),
-    legalAddress: text(record.legal_address),
-    legalContactEmail: text(record.legal_contact_email),
-    contactEmail: text(record.contact_email),
+    legalName: canEditCompany ? text(record.legal_name) : null,
+    legalAddress: canEditCompany ? text(record.legal_address) : null,
+    legalContactEmail: canEditCompany ? text(record.legal_contact_email) : null,
+    contactEmail: canEditCompany ? text(record.contact_email) : null,
   };
 }
 

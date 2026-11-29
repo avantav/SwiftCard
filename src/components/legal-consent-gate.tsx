@@ -14,7 +14,7 @@ type ConsentAction = (previous: LegalConsentFormState, formData: FormData) => Pr
  * behind it is not rendered; the dialog cannot be dismissed and only offers
  * accepting, signing out or, on shared devices, switching PIN operator.
  */
-export function LegalConsentGate({ status, action, operatorName }: { status: LegalConsentStatus; action: ConsentAction; operatorName?: string | null }) {
+export function LegalConsentGate({ status, action, operatorName }: { status: LegalConsentStatus & { version: string }; action: ConsentAction; operatorName?: string | null }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -78,10 +78,15 @@ export function LegalConsentGate({ status, action, operatorName }: { status: Leg
 
       <label className="check-field legal-consent-check">
         <input name="acceptLegal" type="checkbox" required aria-invalid={state.fieldErrors?.acceptLegal ? true : undefined} />
-        <span>{business ? `Acepto, en nombre de ${status.tenantName}, los ` : "Acepto los "}<a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y Condiciones del Servicio</a> y he leído el <a href="/privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a> de SwiftyCards.</span>
+        <span>{business ? `Acepto, en nombre de ${status.tenantName}, los ` : "Acepto los "}<a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y Condiciones del Servicio</a> de SwiftyCards.</span>
       </label>
-      {state.fieldErrors?.acceptLegal ? <p className="field-error-message">{state.fieldErrors.acceptLegal}</p> : null}
+      <label className="check-field legal-consent-check">
+        <input name="readPrivacy" type="checkbox" required aria-invalid={state.fieldErrors?.acceptLegal ? true : undefined} />
+        <span>He leído el <a href="/privacidad" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a> de SwiftyCards.</span>
+      </label>
+      {state.fieldErrors?.acceptLegal ? <p className="field-error-message" role="alert">{state.fieldErrors.acceptLegal}</p> : null}
 
+      <input type="hidden" name="legalVersion" value={status.version} />
       <input type="hidden" name="returnTo" value={returnTo} />
       <footer className="legal-consent-actions">
         {operatorName ? <button type="submit" formAction={changePinOperator} formNoValidate className="enterprise-secondary-action">Cambiar de operador</button> : <button type="submit" formAction={signOut} formNoValidate className="enterprise-secondary-action">Cerrar sesión</button>}

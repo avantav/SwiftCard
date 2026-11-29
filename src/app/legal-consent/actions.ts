@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireInternalArea } from "@/lib/auth/server";
 import { withNotice } from "@/lib/forms/notices";
-import { LEGAL_VERSION } from "@/lib/legal/company";
+import { getPlatformDocuments } from "@/lib/legal/platform-documents";
 import {
   legalConsentErrorMessage,
   safeLegalReturnPath,
@@ -21,10 +21,12 @@ function consentArea(value: unknown): ConsentArea {
 export async function acceptPlatformLegalTerms(areaValue: ConsentArea, _previous: LegalConsentFormState, formData: FormData): Promise<LegalConsentFormState> {
   const area = consentArea(areaValue);
   const context = await requireInternalArea(area, { writable: true, allowPendingLegal: true });
-  if (formData.get("acceptLegal") !== "on") {
-    return { error: "Marca la casilla para aceptar los términos y continuar.", fieldErrors: { acceptLegal: "Es obligatorio aceptar para continuar." } };
+  if (formData.get("acceptLegal") !== "on" || formData.get("readPrivacy") !== "on") {
+    return { error: "Confirma los términos y la lectura del aviso para continuar.", fieldErrors: { acceptLegal: "Marca ambas casillas para continuar." } };
   }
-  const { error } = await context.supabase.schema("app").rpc("accept_platform_legal_terms", { required_version: LEGAL_VERSION });
+  const { version } = await getPlatformDocuments();
+  if (formData.get("legalVersion") !== version) return { error: "La versión cambió. Recarga la página y revisa los documentos vigentes." };
+  const { error } = await context.supabase.schema("app").rpc("accept_platform_legal_terms", { required_version: version });
   if (error) return { error: legalConsentErrorMessage(error.message) };
   redirect(safeLegalReturnPath(formData.get("returnTo"), area));
 }
@@ -35,15 +37,17 @@ export async function completeAdminLegalOnboarding(_previous: LegalConsentFormSt
   if (context.access.role !== "ADMIN") return { error: legalConsentErrorMessage("forbidden") };
   const validation = validateLegalProfile(formData);
   if ("state" in validation) return validation.state;
-  if (formData.get("acceptLegal") !== "on") {
+  if (formData.get("acceptLegal") !== "on" || formData.get("readPrivacy") !== "on") {
     return {
-      error: "Marca la casilla para aceptar los términos y continuar.",
-      fieldErrors: { acceptLegal: "Es obligatorio aceptar para continuar." },
+      error: "Confirma los términos y la lectura del aviso para continuar.",
+      fieldErrors: { acceptLegal: "Marca ambas casillas para continuar." },
       values: { ...validation.data, legalContactEmail: validation.data.legalContactEmail ?? "" },
     };
   }
+  const { version } = await getPlatformDocuments();
+  if (formData.get("legalVersion") !== version) return { error: "La versión cambió. Recarga la página y revisa los documentos vigentes.", values: { ...validation.data, legalContactEmail: validation.data.legalContactEmail ?? "" } };
   const { error } = await context.supabase.schema("app").rpc("complete_admin_legal_onboarding", {
-    required_version: LEGAL_VERSION,
+    required_version: version,
     target_legal_name: validation.data.legalName,
     target_legal_address: validation.data.legalAddress,
     target_legal_contact_email: validation.data.legalContactEmail ?? "",

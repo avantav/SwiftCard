@@ -73,6 +73,7 @@ export default async function SuperadminPage({ searchParams }: SuperadminPagePro
         <div>
           <p className="enterprise-breadcrumb">Vista general</p>
           <h1>Tenants</h1>
+          <Link href="/superadmin/legal">Documentos legales</Link>
           <p>Administra acceso, estado y configuración de cada negocio.</p>
         </div>
         <Link className="enterprise-primary-action" href="/superadmin/tenants/new">
@@ -163,6 +164,7 @@ export default async function SuperadminPage({ searchParams }: SuperadminPagePro
                           <Link href={`/superadmin/tenants/${tenant.id}/administrator/new`}>Administrador</Link>
                           <Link href={`/superadmin/tenants/${tenant.id}/branding`}>Branding</Link>
                           <Link href={`/superadmin/tenants/${tenant.id}/service-order`}>Orden de Servicio</Link>
+                          <Link href={`/superadmin/tenants/${tenant.id}/invoice`}>Enviar factura</Link>
                           {tenant.status === "ACTIVE" ? <Link href={`/superadmin/tenants/${tenant.id}/support`}>Entrar en modo soporte</Link> : null}
                           <form action={setTenantCampaigns}>
                             <input type="hidden" name="tenantId" value={tenant.id} />

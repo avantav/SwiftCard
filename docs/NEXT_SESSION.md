@@ -10,13 +10,11 @@
   history; create a Service Order in Superadmin and accept it in Plan y uso;
   import confirmation checkbox; «Promociones» link on the web card; a campaign
   email footer with the business legal identity.
-- Pending (owner): operator legal identity and domicile
-  (`NEXT_PUBLIC_LEGAL_OPERATOR_NAME`, `NEXT_PUBLIC_LEGAL_ADDRESS`); today the
-  documents name «SwiftyCards», which is not a legal person.
+- El propietario confirmó el 28 de noviembre de 2026 que Gonzalo Montano opera
+  SwiftyCards, que por ahora se indica Hermosillo, Sonora como domicilio y que
+  un abogado ya revisó los documentos.
 - Pending (owner): full rebrand from «morrow» to «SwiftyCards» outside legal
   surfaces (66 files: logo component, manifest, emails, Stripe, metadata).
-- Pending (lawyer): `docs/legal/README.md` §4, plus the new clauses (limited
-  remedy, 15-day dispute window, Service Order).
 - Not done: imported customers still use `registration_method = SELF_SERVICE`
   (changing the enum touches many paths); no automatic purge after
   cancellation (manual procedure in `docs/legal/README.md` §6); Service Orders
@@ -149,11 +147,8 @@
 - Provisional v1.0 of `/terminos`, `/privacidad` and `/privacidad/clientes`
   (DEC-0059); lawyer guide in `docs/legal/README.md`.
 - Privacy contact: support@avantav.dev and WhatsApp.
-- PENDING (owner decision): operator identity and full domicile. The app is run
-  by a natural person; options are a virtual office/coworking address for
-  notifications or incorporating an S.A.S. before Stripe goes live. Until then
-  the notices show «Hermosillo, Sonora». Set `NEXT_PUBLIC_LEGAL_OPERATOR_NAME`
-  and `NEXT_PUBLIC_LEGAL_ADDRESS` once decided; lawyer review still pending.
+- El 28 de noviembre se confirmó la identidad del operador, el domicilio
+  indicado y la revisión jurídica.
 
 ## Stripe self-service signup — 2026-11-12
 
@@ -537,3 +532,22 @@ request is being implemented independently and must not delay this UI release.
 22. No new database migration is required for branch editing or the QR/scanner correction.
 23. After deployment: edit a branch and confirm its saved data, then open `/app/scan`, grant camera permission, scan the visible Apple Wallet QR, verify the correct customer, register a stamp and verify APNs returns an updated `.pkpass`.
 24. Remaining Phase 8 work: external retry cron, production APNs validation and Google Wallet.
+
+## Facturas y publicación de documentos legales
+
+- Aplicar `0084_platform_legal_releases.sql` y `0085_tenant_invoice_email.sql`
+  antes de habilitar estos flujos. La base continúa mostrando la v1.2 incluida
+  en el código hasta que un Superadmin publique una versión desde el panel.
+- Desde Superadmin, «Documentos legales» publica Términos y Aviso de Privacidad
+  en la misma versión y permite consultar las aceptaciones. El contenido se
+  conserva con su SHA-256 y autor. La publicación activa las dos casillas
+  para los usuarios pendientes de aceptación.
+- «Enviar factura» manda el PDF y XML CFDI 4.0 ya timbrado por Resend al
+  administrador general, con un correo adicional opcional. El panel valida la
+  estructura del timbre; la emisión y la verificación del sello ante el SAT
+  pertenecen al proceso fiscal externo. No guarda los archivos ni correos en
+  la base y registra las solicitudes y sus resultados.
+- Para validar en producción, usar un tenant y destinatario de prueba,
+  confirmar recepción de los dos adjuntos, reintentar la misma factura y
+  revisar la auditoría. Publicar documentos reales solo desde la cuenta
+  del Superadmin titular una vez desplegado el código.

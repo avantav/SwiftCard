@@ -1,6 +1,6 @@
 /**
- * Operator identity used by the public legal documents. Values not confirmed
- * yet by the owner/lawyer are configurable; see docs/legal/README.md.
+ * Operator identity used by the public legal documents. Deployment overrides
+ * are documented in docs/legal/README.md.
  */
 function env(name: string) {
   const value = process.env[name]?.trim();
@@ -30,8 +30,8 @@ export type LegalOperator = {
 export function legalOperator(): LegalOperator {
   return {
     brand: "SwiftyCards",
-    operatorName: env("NEXT_PUBLIC_LEGAL_OPERATOR_NAME") ?? "SwiftyCards",
-    address: env("NEXT_PUBLIC_LEGAL_ADDRESS") ?? "Hermosillo, Sonora, México",
+    operatorName: env("NEXT_PUBLIC_LEGAL_OPERATOR_NAME") ?? "Gonzalo Montano",
+    address: env("NEXT_PUBLIC_LEGAL_ADDRESS") ?? "Hermosillo, Sonora",
     privacyEmail: env("NEXT_PUBLIC_LEGAL_PRIVACY_EMAIL") ?? "support@avantav.dev",
     whatsapp: "+52 662 171 1274",
     whatsappUrl: "https://wa.me/526621711274",

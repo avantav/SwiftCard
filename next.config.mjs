@@ -19,6 +19,7 @@ const ACCEPTS_MARKDOWN = ".*text/markdown.*";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  experimental: { serverActions: { bodySizeLimit: "7mb" } },
   async rewrites() {
     return {
       // Agents that explicitly ask for Markdown get the page's Markdown version.

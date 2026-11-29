@@ -22,7 +22,7 @@ Este aviso aplica a las personas que visitan nuestro sitio y a quienes usan la p
 
 - **Identificación y contacto:** nombre, correo electrónico, teléfono y, en su caso, nombre del negocio y puesto o rol.
 - **Acceso y seguridad:** credenciales de acceso (la contraseña se almacena cifrada y nunca en texto legible), PIN de operador (almacenado como resumen criptográfico), sucursales asignadas, registros de actividad y auditoría, dirección IP y datos técnicos del dispositivo y del navegador.
-- **Ubicación al operar:** cuando el negocio activa la validación de ubicación, las coordenadas del dispositivo del empleado al confirmar una compra o un canje, para verificar que la operación ocurre en la sucursal. Se guardan junto con la operación y pueden consultarlas el negocio y, en sesiones de soporte, nuestro personal. No rastreamos la ubicación de forma continua.
+- **Ubicación al operar:** cuando el negocio activa la validación de ubicación, el negocio registra las coordenadas de su dispositivo al confirmar una compra o un canje, para verificar que la operación ocurre en la sucursal. Se guardan junto con la operación y pueden consultarlas el negocio y, en sesiones de soporte, nuestro personal. No rastreamos la ubicación de forma continua.
 - **Facturación y pago:** nombre o razón social, RFC, régimen fiscal, domicilio fiscal y correo de facturación. **Los datos de tarjeta los recaba y resguarda directamente Stripe**; ${op.brand} no almacena números completos de tarjeta. Al contratar, consientes expresamente el tratamiento de tus datos financieros por parte de ${op.brand} y de su procesador de pagos para efectuar los cobros.
 - **Comunicaciones:** mensajes que nos envías por correo o WhatsApp para soporte o ventas.
 
