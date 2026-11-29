@@ -1,8 +1,8 @@
-# Documentos legales de SwiftyCards — propuesta para revisión jurídica
+# Documentos legales de SwiftyCards
 
-Estado: **versión 1.2 publicada provisionalmente** (19 de noviembre de 2026) mientras
-la revisa un abogado. No constituye asesoría legal. La marca en los documentos es
-**SwiftyCards** (swiftycards.com); el resto de la app aún dice «morrow» (DEC-0077).
+**Versión 1.2.** El propietario confirmó el 28 de noviembre de 2026 que un
+abogado ya revisó los documentos. El operador es Gonzalo Montano y el domicilio
+indicado por ahora es Hermosillo, Sonora.
 
 | Documento | Ruta pública | Fuente |
 |---|---|---|
@@ -50,7 +50,7 @@ y [EY](https://www.ey.com/es_mx/technical/tax/boletines-fiscales/nueva-ley-feder
 
 | Tema | WonCards ([términos](https://woncards.com/terms_of_service), [uso](https://woncards.com/terms_of_use), [privacidad](https://woncards.com/privacy)) | Clientazo ([privacidad](https://clientazo.app/privacidad)) | Propuesta morrow |
 |---|---|---|---|
-| Operador | Sin razón social; domicilio en Aguascalientes | Persona física, Hermosillo | Configurable; **falta razón social y domicilio** |
+| Operador | Sin razón social; domicilio en Aguascalientes | Persona física, Hermosillo | Configurable; Gonzalo Montano, Hermosillo, Sonora |
 | Ley citada | Ninguna específica | Nueva LFPDPPP (arts. 31 y 36), Secretaría Anticorrupción | Nueva LFPDPPP, artículos concretos |
 | Responsable / encargado | No definido | Negocio responsable, plataforma encargada | Igual que Clientazo, con cláusula de encargo completa en los Términos (sección 9) |
 | Prueba gratuita | No menciona | 15 días | 30 días con tarjeta y cobro automático explícito |
@@ -98,14 +98,12 @@ Clientazo no publica términos del servicio.
 - Cancelación ARCO de clientes con historial: se eliminan sus datos personales y
   se conserva el historial sin datos identificables (DEC-0075).
 
-## 4. Preguntas abiertas para el abogado
+## 4. Temas de la revisión jurídica
 
-1. **Identidad del operador — PENDIENTE (decisión del propietario, 2026-11-12):**
-   la app la opera una persona física. Falta el nombre del titular y un domicilio
-   completo (art. 15, fr. I). Opciones en evaluación: oficina virtual o coworking
-   para oír y recibir notificaciones, o constituir una S.A.S. antes de activar
-   Stripe en live. Mientras tanto se publica «Hermosillo, Sonora». Al decidir,
-   configurar `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` y `NEXT_PUBLIC_LEGAL_ADDRESS`.
+1. **Identidad del operador:** Gonzalo Montano. Por decisión del propietario,
+   se indica Hermosillo, Sonora por ahora. Las variables
+   `NEXT_PUBLIC_LEGAL_OPERATOR_NAME` y `NEXT_PUBLIC_LEGAL_ADDRESS` permiten
+   actualizar estos datos en el despliegue.
 2. **Medio ARCO:** confirmado por el propietario: `support@avantav.dev` (además de
    WhatsApp +52 662 171 1274). Valorar un buzón dedicado de privacidad.
 3. **Domicilio de cada negocio** como responsable frente a sus clientes: la
@@ -134,16 +132,10 @@ Clientazo no publica términos del servicio.
 - ~~Capturar domicilio/razón social del negocio~~ Hecho (DEC-0072): el
   administrador general los registra antes de usar el panel y aparecen como
   responsable en los términos y el aviso de cada negocio.
-- Revisar con el abogado los nuevos **Términos del programa de lealtad** de cada
-  negocio (premios no canjeables por efectivo, baja, PROFECO, jurisdicción del
-  domicilio del negocio).
 - Mostrar el aviso de cambios sustanciales dentro de la plataforma (hoy el modal
   pide aceptar cada versión nueva, pero no resume qué cambió).
 - Clientes importados marcados como `SELF_SERVICE` en `registration_method`.
 - Órdenes de Servicio sin conexión con Stripe: el monto cobrado se configura aparte.
-- Revisar con el abogado: remedio limitado por fallas, plazo de 15 días para
-  aclarar cargos, Orden de Servicio como anexo contractual y si los registros de
-  auditoría anteriores a una anonimización deben suprimirse o basta bloquearlos.
 
 ## 6. Procedimiento de supresión tras la terminación
 

@@ -10,13 +10,11 @@
   history; create a Service Order in Superadmin and accept it in Plan y uso;
   import confirmation checkbox; «Promociones» link on the web card; a campaign
   email footer with the business legal identity.
-- Pending (owner): operator legal identity and domicile
-  (`NEXT_PUBLIC_LEGAL_OPERATOR_NAME`, `NEXT_PUBLIC_LEGAL_ADDRESS`); today the
-  documents name «SwiftyCards», which is not a legal person.
+- El propietario confirmó el 28 de noviembre de 2026 que Gonzalo Montano opera
+  SwiftyCards, que por ahora se indica Hermosillo, Sonora como domicilio y que
+  un abogado ya revisó los documentos.
 - Pending (owner): full rebrand from «morrow» to «SwiftyCards» outside legal
   surfaces (66 files: logo component, manifest, emails, Stripe, metadata).
-- Pending (lawyer): `docs/legal/README.md` §4, plus the new clauses (limited
-  remedy, 15-day dispute window, Service Order).
 - Not done: imported customers still use `registration_method = SELF_SERVICE`
   (changing the enum touches many paths); no automatic purge after
   cancellation (manual procedure in `docs/legal/README.md` §6); Service Orders
@@ -149,11 +147,8 @@
 - Provisional v1.0 of `/terminos`, `/privacidad` and `/privacidad/clientes`
   (DEC-0059); lawyer guide in `docs/legal/README.md`.
 - Privacy contact: support@avantav.dev and WhatsApp.
-- PENDING (owner decision): operator identity and full domicile. The app is run
-  by a natural person; options are a virtual office/coworking address for
-  notifications or incorporating an S.A.S. before Stripe goes live. Until then
-  the notices show «Hermosillo, Sonora». Set `NEXT_PUBLIC_LEGAL_OPERATOR_NAME`
-  and `NEXT_PUBLIC_LEGAL_ADDRESS` once decided; lawyer review still pending.
+- El 28 de noviembre se confirmó la identidad del operador, el domicilio
+  indicado y la revisión jurídica.
 
 ## Stripe self-service signup — 2026-11-12
 
