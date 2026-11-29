@@ -532,3 +532,22 @@ request is being implemented independently and must not delay this UI release.
 22. No new database migration is required for branch editing or the QR/scanner correction.
 23. After deployment: edit a branch and confirm its saved data, then open `/app/scan`, grant camera permission, scan the visible Apple Wallet QR, verify the correct customer, register a stamp and verify APNs returns an updated `.pkpass`.
 24. Remaining Phase 8 work: external retry cron, production APNs validation and Google Wallet.
+
+## Facturas y publicación de documentos legales
+
+- Aplicar `0084_platform_legal_releases.sql` y `0085_tenant_invoice_email.sql`
+  antes de habilitar estos flujos. La base continúa mostrando la v1.2 incluida
+  en el código hasta que un Superadmin publique una versión desde el panel.
+- Desde Superadmin, «Documentos legales» publica Términos y Aviso de Privacidad
+  en la misma versión y permite consultar las aceptaciones. El contenido se
+  conserva con su SHA-256 y autor. La publicación activa las dos casillas
+  para los usuarios pendientes de aceptación.
+- «Enviar factura» manda el PDF y XML CFDI 4.0 ya timbrado por Resend al
+  administrador general, con un correo adicional opcional. El panel valida la
+  estructura del timbre; la emisión y la verificación del sello ante el SAT
+  pertenecen al proceso fiscal externo. No guarda los archivos ni correos en
+  la base y registra las solicitudes y sus resultados.
+- Para validar en producción, usar un tenant y destinatario de prueba,
+  confirmar recepción de los dos adjuntos, reintentar la misma factura y
+  revisar la auditoría. Publicar documentos reales solo desde la cuenta
+  del Superadmin titular una vez desplegado el código.

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { LEGAL_VERSION } from "@/lib/legal/company";
+import { getPlatformDocuments } from "@/lib/legal/platform-documents";
 import { parseLegalConsentStatus, type LegalConsentStatus } from "@/lib/legal/consent";
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -12,11 +12,13 @@ type ServerClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
  * device) and also when the status cannot be read, so an outage of this check
  * never stops sales; the failure is logged without user data.
  */
-export async function getLegalConsentStatus(supabase: ServerClient): Promise<LegalConsentStatus | null> {
-  const { data, error } = await supabase.schema("app").rpc("get_my_legal_status", { required_version: LEGAL_VERSION });
+export async function getLegalConsentStatus(supabase: ServerClient): Promise<(LegalConsentStatus & { version: string }) | null> {
+  const { version } = await getPlatformDocuments();
+  const { data, error } = await supabase.schema("app").rpc("get_my_legal_status", { required_version: version });
   if (error) {
     console.error("legal consent status unavailable", error.code);
     return null;
   }
-  return parseLegalConsentStatus(data);
+  const status = parseLegalConsentStatus(data);
+  return status ? { ...status, version } : null;
 }

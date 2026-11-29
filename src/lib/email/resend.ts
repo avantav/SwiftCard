@@ -3,7 +3,8 @@ import "server-only";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
 export type EmailMessage = {
-  to: string;
+  to: string | string[];
+  attachments?: { filename: string; content: string }[];
   /** Display name, usually the tenant name; the address comes from configuration. */
   fromName: string;
   subject: string;
@@ -46,7 +47,8 @@ export async function sendEmail(message: EmailMessage): Promise<EmailSendResult>
       },
       body: JSON.stringify({
         from: `"${safeDisplayName(message.fromName)}" <${config.fromAddress}>`,
-        to: [message.to],
+        to: Array.isArray(message.to) ? message.to : [message.to],
+        ...(message.attachments?.length ? { attachments: message.attachments } : {}),
         subject: message.subject,
         html: message.html,
         text: message.text,
